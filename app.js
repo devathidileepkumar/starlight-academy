@@ -1,7 +1,7 @@
 // Main application state, rendering, persistence, and interactions
 
 (() => {
-  const STORAGE_KEY = "iiitdmk_campusdesk_v1";
+  const STORAGE_KEY = "starlight_academy_helpdesk_v1";
   const URGENCY_RANK = { critical: 0, high: 1, normal: 2 };
 
   const state = {
@@ -149,7 +149,7 @@
       id,
       subject: input.subject.trim(),
       senderName: input.senderName.trim() || "Student",
-      senderEmail: input.senderEmail.trim() || "student@iiitk.ac.in",
+      senderEmail: input.senderEmail.trim() || "student@starlight.edu",
       rollNo: (triage.entities?.rollNo || input.rollNo || "").trim(),
       body: input.body.trim(),
       createdAt,
@@ -274,8 +274,8 @@
 
   // ---------- Rendering ----------
   function updateHeader() {
-    document.getElementById("brandCollegeName").textContent = state.settings.collegeName || "IIITDM Kurnool";
-    document.title = `${state.settings.collegeName || "IIITDM Kurnool"} — Smart Support Triage Hub`;
+    document.getElementById("brandCollegeName").textContent = state.settings.collegeName || "Starlight Academy";
+    document.title = `${state.settings.collegeName || "Starlight Academy"} — Smart Support Triage Hub`;
 
     const hasAiKey = Boolean((state.settings.geminiApiKey || "").trim());
     document.getElementById("engineStatusDot").className = `mode-dot ${hasAiKey ? "ai" : ""}`;
@@ -808,7 +808,7 @@
       )
       .join("");
 
-    document.getElementById("settingCollegeName").value = state.settings.collegeName || "IIITDM Kurnool";
+    document.getElementById("settingCollegeName").value = state.settings.collegeName || "Starlight Academy";
     document.getElementById("toggleAutoReply").checked = Boolean(state.settings.autoReplyNormal);
     document.getElementById("toggleSpamFilter").checked = Boolean(state.settings.spamFilterEnabled);
     document.getElementById("settingGeminiKey").value = state.settings.geminiApiKey || "";
@@ -896,7 +896,7 @@
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `iiitdm-kurnool-support-tickets-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `starlight-academy-support-tickets-${new Date().toISOString().slice(0, 10)}.csv`;
     a.click();
     showToast("Exported tickets to CSV", "success");
   }
@@ -1054,7 +1054,7 @@
         const body = (parts[1] || parts[0] || "").trim();
         await ingestSingleMessage({
           senderName: `Student ${state.nextSeq}`,
-          senderEmail: `student${state.nextSeq}@iiitk.ac.in`,
+          senderEmail: `student${state.nextSeq}@starlight.edu`,
           rollNo: "",
           subject,
           body,
@@ -1085,7 +1085,7 @@
         if (!cols[0] && !cols[3]) continue;
         await ingestSingleMessage({
           senderName: cols[0] || "Student",
-          senderEmail: cols[1] || "student@iiitk.ac.in",
+          senderEmail: cols[1] || "student@starlight.edu",
           rollNo: cols[2] || "",
           subject: cols[3] || "Support Request",
           body: cols[4] || cols[3] || "",
@@ -1106,9 +1106,9 @@
     document.getElementById("downloadSampleCsvBtn").addEventListener("click", () => {
       const csv = [
         "Name,Email,RollNo,Subject,Message",
-        'Rohan Verma,rohan@iiitk.ac.in,22CS1042,Insect in Mess B lunch,"Found an insect in sambar today at 1 PM, urgent inspection needed!"',
-        'Ananya Iyer,ananya@iiitk.ac.in,21EC0891,Exam tomorrow no hall ticket,"My exam is tomorrow 9 AM and portal says ticket unavailable."',
-        'Karan Patel,karan@iiitk.ac.in,23ME0118,How to reset hostel Wi-Fi password?,"I forgot my Wi-Fi password, please share reset steps."'
+        'Rohan Verma,rohan@starlight.edu,22CS1042,Insect in Mess B lunch,"Found an insect in sambar today at 1 PM, urgent inspection needed!"',
+        'Ananya Iyer,ananya@starlight.edu,21EC0891,Exam tomorrow no hall ticket,"My exam is tomorrow 9 AM and portal says ticket unavailable."',
+        'Karan Patel,karan@starlight.edu,23ME0118,How to reset hostel Wi-Fi password?,"I forgot my Wi-Fi password, please share reset steps."'
       ].join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
@@ -1119,7 +1119,7 @@
 
     // Settings
     document.getElementById("saveSettingsBtn").addEventListener("click", () => {
-      state.settings.collegeName = document.getElementById("settingCollegeName").value.trim() || "IIITDM Kurnool";
+      state.settings.collegeName = document.getElementById("settingCollegeName").value.trim() || "Starlight Academy";
       state.settings.autoReplyNormal = document.getElementById("toggleAutoReply").checked;
       state.settings.spamFilterEnabled = document.getElementById("toggleSpamFilter").checked;
       saveState();
@@ -1135,7 +1135,7 @@
     });
 
     document.getElementById("resetDemoBtn").addEventListener("click", () => {
-      if (!confirm("Reset all tickets and rules back to the fresh IIITDM Kurnool demo dataset?")) return;
+      if (!confirm("Reset all tickets and rules back to the fresh Starlight Academy demo dataset?")) return;
       seedInitialData();
       state.statusFilter = "staff";
       state.categoryFilter = "all";
