@@ -1,4 +1,4 @@
-# IIITDM Kurnool — Smart Support Triage & Auto-Reply Hub
+# Starlight Academy — Smart Support Triage & Auto-Reply Hub
 
 A zero-backend, GitHub Pages-ready web app built for college offices and small tech teams to stop drowning in repetitive support messages.
 
@@ -25,7 +25,7 @@ Every incoming message is checked using **two parameters in order**:
 - **Editable Rules & Knowledge Base:** Reorder category priorities, change owners, edit reply templates, export CSV, or optionally add a browser-only Gemini API key for live AI triage (falls back cleanly to the built-in rule engine).
 
 ## How to Host on GitHub Pages (2 Minutes)
-1. Create a new public repository on GitHub (e.g., `iiitdm-kurnool-helpdesk`).
+1. Create a new public repository on GitHub (e.g., `starlight-academy`).
 2. Upload these 6 files into the root of the repo:
    - `index.html`
    - `styles.css`
@@ -35,12 +35,12 @@ Every incoming message is checked using **two parameters in order**:
    - `README.md`
 3. Go to **Settings → Pages → Build and deployment**.
 4. Under **Source**, choose **Deploy from a branch**, select **`main`** and **`/ (root)`**, and click **Save**.
-5. Wait ~60 seconds and open your live URL: `https://<your-username>.github.io/iiitdm-kurnool-helpdesk/`.
+5. Wait ~60 seconds and open your live URL: `https://devathidileepkumar.github.io/starlight-academy/`.
 
 > **Note:** No Node.js, npm, backend server, or API key is required. All changes persist in browser `localStorage`.
 
 ## 90-Second Hackathon Pitch Script
-- **Problem (15s):** *"At IIITDM Kurnool and similar colleges, offices get flooded with hundreds of repetitive emails every day—Wi-Fi issues, fee receipts, hall tickets, lost & found, and urgent mess food hygiene reports."*
+- **Problem (15s):** *"At Starlight Academy and similar colleges, offices get flooded with hundreds of repetitive emails every day—Wi-Fi issues, fee receipts, hall tickets, lost & found, and urgent mess food hygiene reports."*
 - **Solution (20s):** *"We built a smart triage hub that sorts by two rules: Category Priority first—putting Mess Food Safety #1—and then Urgency inside each email."*
 - **Live Demo (40s):**
   1. Show the **Staff Triage Queue** sorted #1 → #5 with Critical items pinned in red and attached photo evidence.
