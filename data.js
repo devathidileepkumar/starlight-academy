@@ -48,7 +48,7 @@ window.CAMPUS_DATA = (() => {
     </svg>`);
 
   const defaultSettings = {
-    collegeName: "IIITDM Kurnool",
+    collegeName: "Starlight Academy",
     autoReplyNormal: true,
     spamFilterEnabled: true,
     geminiApiKey: "",
@@ -148,7 +148,7 @@ window.CAMPUS_DATA = (() => {
       slaNormal: "24 hours",
       description: "Slow Wi-Fi, login/captive portal failures, forgotten passwords, and hostel block outages.",
       autoReplyTemplate:
-        "Hello {{name}},\n\nThanks for reaching out! Most Hostel Wi-Fi issues ({{ticketId}}) are fixed with these quick steps:\n1. Forget the network 'IIITDMK-Hostel-5G' and reconnect.\n2. Open http://wifi.iiitk.ac.in in your browser and sign in with your Roll Number.\n3. Restart your device and make sure VPN / Private DNS is turned off.\n\nIf you still cannot connect, reply with your Hostel Block, Room Number, and whether your roommates are affected too.\n\nRegards,\n{{collegeName}} IT Helpdesk",
+        "Hello {{name}},\n\nThanks for reaching out! Most Hostel Wi-Fi issues ({{ticketId}}) are fixed with these quick steps:\n1. Forget the network 'Starlight-Hostel-5G' and reconnect.\n2. Open http://wifi.starlight.edu in your browser and sign in with your Roll Number.\n3. Restart your device and make sure VPN / Private DNS is turned off.\n\nIf you still cannot connect, reply with your Hostel Block, Room Number, and whether your roommates are affected too.\n\nRegards,\n{{collegeName}} IT Helpdesk",
       staffDraftTemplate:
         "Hello {{name}},\n\nWe have flagged your Hostel Wi-Fi report ({{ticketId}}) for {{location}} and routed it to the {{owner}}.\n\nOur network team is checking the floor access point / router status and will update affected students once service is restored.\n\nRegards,\n{{owner}}\n{{collegeName}}"
     }
@@ -161,7 +161,7 @@ window.CAMPUS_DATA = (() => {
       badge: "Critical #1",
       subject: "URGENT: Insect found in lunch sambar at Mess B",
       senderName: "Rohan Verma",
-      senderEmail: "rohan.v@iiitk.ac.in",
+      senderEmail: "rohan.v@starlight.edu",
       rollNo: "22CS1042",
       body: "Today during lunch (1:15 PM) in Hostel Mess B, I found an insect inside my sambar bowl. Several students saw it and two friends already feel nauseous. Please inspect the kitchen immediately!"
     },
@@ -170,7 +170,7 @@ window.CAMPUS_DATA = (() => {
       badge: "Critical #2",
       subject: "Hall ticket missing for tomorrow morning's exam!",
       senderName: "Ananya Iyer",
-      senderEmail: "ananya.iyer@iiitk.ac.in",
+      senderEmail: "ananya.iyer@starlight.edu",
       rollNo: "21EC0891",
       body: "My Data Structures exam is tomorrow at 9:00 AM and the portal says 'Hall ticket not generated'. I have zero pending fees. Please help urgently or I won't be allowed into the exam hall."
     },
@@ -179,7 +179,7 @@ window.CAMPUS_DATA = (() => {
       badge: "High #3",
       subject: "Lost my black OnePlus phone in Computer Lab 3",
       senderName: "Karan Patel",
-      senderEmail: "karan.p@iiitk.ac.in",
+      senderEmail: "karan.p@starlight.edu",
       rollNo: "",
       body: "I accidentally left my black OnePlus phone near the back row of Computer Lab 3 around 3 PM today. It has a blue case. Please check with lab security!"
     },
@@ -188,7 +188,7 @@ window.CAMPUS_DATA = (() => {
       badge: "Normal #4",
       subject: "How to download my semester 4 fee receipt?",
       senderName: "Meera Nair",
-      senderEmail: "meera.nair@iiitk.ac.in",
+      senderEmail: "meera.nair@starlight.edu",
       rollNo: "23ME0412",
       body: "Hi, I need a duplicate copy of my semester 4 fee receipt for my education loan application. Where can I download it from?"
     },
@@ -197,7 +197,7 @@ window.CAMPUS_DATA = (() => {
       badge: "High #5",
       subject: "Block B 3rd floor Wi-Fi completely down",
       senderName: "Siddharth Rao",
-      senderEmail: "sid.rao@iiitk.ac.in",
+      senderEmail: "sid.rao@starlight.edu",
       rollNo: "22CS1188",
       body: "The Wi-Fi on Hostel Block B 3rd floor has been completely down since morning. Our entire floor cannot access the portal for tonight's assignment submission."
     },
@@ -217,49 +217,49 @@ window.CAMPUS_DATA = (() => {
     {
       subject: "Spoiled milk served at North Mess breakfast",
       senderName: "Priya Menon",
-      senderEmail: "priya.m@iiitk.ac.in",
+      senderEmail: "priya.m@starlight.edu",
       rollNo: "23BT0114",
       body: "The milk served at breakfast in North Mess today smelled sour and curdled. At least 10 students threw it away. Urgent health check needed."
     },
     {
       subject: "Wrong subject code printed on my hall ticket",
       senderName: "Arjun Desai",
-      senderEmail: "arjun.d@iiitk.ac.in",
+      senderEmail: "arjun.d@starlight.edu",
       rollNo: "21CS0320",
       body: "My exam starts tomorrow afternoon and my hall ticket shows CS301 instead of CS305. Please fix this right away."
     },
     {
       subject: "Block B 2nd floor Wi-Fi dead — no internet",
       senderName: "Tanvi Joshi",
-      senderEmail: "tanvi.j@iiitk.ac.in",
+      senderEmail: "tanvi.j@starlight.edu",
       rollNo: "22EE0519",
       body: "No internet on Block B 2nd floor since 11 AM. Everyone in rooms 201-220 lost connection and router lights are red."
     },
     {
       subject: "Hostel Block B Wi-Fi not connecting for all roommates",
       senderName: "Nikhil Gupta",
-      senderEmail: "nikhil.g@iiitk.ac.in",
+      senderEmail: "nikhil.g@starlight.edu",
       rollNo: "22CS0971",
       body: "Block B Wi-Fi outage! My whole wing (room 214) keeps getting 'No Internet' error. Urgent since online quiz is tonight."
     },
     {
       subject: "Money deducted twice for hostel fee — no receipt",
       senderName: "Divya Kulkarni",
-      senderEmail: "divya.k@iiitk.ac.in",
+      senderEmail: "divya.k@starlight.edu",
       rollNo: "22IT0643",
       body: "I paid Rs. 42,000 via UPI yesterday (UTR 439281746512) and money was deducted twice, yet no fee receipt was generated. Deadline is today!"
     },
     {
       subject: "Where is the fee receipt download link?",
       senderName: "Harsh Sharma",
-      senderEmail: "harsh.s@iiitk.ac.in",
+      senderEmail: "harsh.s@starlight.edu",
       rollNo: "24CE0098",
       body: "Hello office, can you please tell me how to get a copy of my paid tuition fee receipt for last semester?"
     },
     {
       subject: "How to reset hostel Wi-Fi password?",
       senderName: "Sneha Reddy",
-      senderEmail: "sneha.r@iiitk.ac.in",
+      senderEmail: "sneha.r@starlight.edu",
       rollNo: "24EC0201",
       body: "I forgot my hostel wifi password on my new laptop. Please send steps to reconnect."
     },
@@ -280,7 +280,7 @@ window.CAMPUS_DATA = (() => {
       {
         subject: "Found insect in dinner rice at Hostel Mess A",
         senderName: "Aarav Sharma",
-        senderEmail: "aarav.s@iiitk.ac.in",
+        senderEmail: "aarav.s@starlight.edu",
         rollNo: "22CS1015",
         body: "There was a dead insect inside the rice served at Hostel Mess A dinner at 8:00 PM. Attached a photo for proof. Several students skipped dinner—please inspect urgently!",
         createdAt: minsAgo(12),
@@ -296,7 +296,7 @@ window.CAMPUS_DATA = (() => {
       {
         subject: "Exam tomorrow 9 AM — Hall ticket download error!",
         senderName: "Ishita Bose",
-        senderEmail: "ishita.b@iiitk.ac.in",
+        senderEmail: "ishita.b@starlight.edu",
         rollNo: "21ME0409",
         body: "My Thermodynamics exam is tomorrow morning at 9 AM and the portal keeps showing 'Error 500: Hall ticket unavailable'. My attendance and fees are fully cleared. Please help immediately!",
         createdAt: minsAgo(28),
@@ -305,7 +305,7 @@ window.CAMPUS_DATA = (() => {
       {
         subject: "Found a Student ID card near Central Library",
         senderName: "Vikram Singh",
-        senderEmail: "vikram.s@iiitk.ac.in",
+        senderEmail: "vikram.s@starlight.edu",
         rollNo: "23CE0217",
         body: "Found a student ID card on the 2nd floor reading table at Central Library about 30 minutes ago. Attached a photo so the owner can collect it.",
         createdAt: minsAgo(46),
@@ -321,7 +321,7 @@ window.CAMPUS_DATA = (() => {
       {
         subject: "Payment deducted Rs. 65,000 — Fee receipt not generated",
         senderName: "Riya Malhotra",
-        senderEmail: "riya.m@iiitk.ac.in",
+        senderEmail: "riya.m@starlight.edu",
         rollNo: "22EE0731",
         body: "My semester tuition fee was deducted 2 days ago via net banking, but the portal still shows unpaid and deadline closes tomorrow. Transaction ID TXN99841255.",
         createdAt: minsAgo(64),
@@ -330,16 +330,16 @@ window.CAMPUS_DATA = (() => {
       {
         subject: "Block B Wi-Fi completely down since 2 PM",
         senderName: "Devansh Kapoor",
-        senderEmail: "devansh.k@iiitk.ac.in",
+        senderEmail: "devansh.k@starlight.edu",
         rollNo: "22CS0844",
-        body: "Entire Block B 3rd floor Wi-Fi is down. Neither my laptop nor roommates' phones can connect to IIITDMK-Hostel-5G. Assignment deadline is tonight!",
+        body: "Entire Block B 3rd floor Wi-Fi is down. Neither my laptop nor roommates' phones can connect to Starlight-Hostel-5G. Assignment deadline is tonight!",
         createdAt: minsAgo(52),
         attachments: []
       },
       {
         subject: "No internet in Hostel Block B Room 308",
         senderName: "Pooja Hegde",
-        senderEmail: "pooja.h@iiitk.ac.in",
+        senderEmail: "pooja.h@starlight.edu",
         rollNo: "22EC0611",
         body: "Hostel Block B Wi-Fi outage—all rooms on our corridor lost Wi-Fi after lunch. Please restart the access point soon.",
         createdAt: minsAgo(39),
@@ -348,7 +348,7 @@ window.CAMPUS_DATA = (() => {
       {
         subject: "Hostel Block B Wi-Fi keeps disconnecting for everyone",
         senderName: "Aditya Nair",
-        senderEmail: "aditya.n@iiitk.ac.in",
+        senderEmail: "aditya.n@starlight.edu",
         rollNo: "",
         body: "The router in Block B 3rd floor keeps blinking red and nobody can load the LMS portal. Is there an outage?",
         createdAt: minsAgo(22),
@@ -357,7 +357,7 @@ window.CAMPUS_DATA = (() => {
       {
         subject: "Request copy of semester 2 fee receipt",
         senderName: "Kabir Das",
-        senderEmail: "kabir.d@iiitk.ac.in",
+        senderEmail: "kabir.d@starlight.edu",
         rollNo: "23CS0504",
         body: "Hi team, I need a duplicate copy of my semester 2 fee receipt for scholarship documentation. How can I download it?",
         createdAt: minsAgo(95),
@@ -366,16 +366,16 @@ window.CAMPUS_DATA = (() => {
       {
         subject: "How to connect MacBook to hostel Wi-Fi?",
         senderName: "Neha Pillai",
-        senderEmail: "neha.p@iiitk.ac.in",
+        senderEmail: "neha.p@starlight.edu",
         rollNo: "24IT0132",
-        body: "New student here—could you share the steps to connect my laptop to IIITDMK-Hostel-5G and reset my portal password?",
+        body: "New student here—could you share the steps to connect my laptop to Starlight-Hostel-5G and reset my portal password?",
         createdAt: minsAgo(118),
         attachments: []
       },
       {
         subject: "Where is the Lost & Found office located?",
         senderName: "Raghavendra M",
-        senderEmail: "raghav.m@iiitk.ac.in",
+        senderEmail: "raghav.m@starlight.edu",
         rollNo: "24ME0322",
         body: "Hello, I misplaced my lab coat yesterday. What are the Lost and Found timings so I can drop by and check?",
         createdAt: minsAgo(140),
