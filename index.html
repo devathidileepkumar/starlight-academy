@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IIITDM Kurnool — Smart Support Triage Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Bar -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            <path d="M8 10h8"></path>
+            <path d="M8 14h4"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title" id="brandCollegeName">IIITDM Kurnool</div>
+          <div class="brand-sub">Support Triage &amp; Auto-Reply Hub</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="mode-pill" id="engineStatusPill" title="Classification engine currently active">
+          <span class="mode-dot" id="engineStatusDot"></span>
+          <span id="engineStatusText">Smart Rule Engine</span>
+        </span>
+        <button class="btn btn-rush btn-sm" id="simulateRushBtn" title="Inject 8 realistic student emails at once for live demo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          Simulate Rush (+8)
+        </button>
+        <button class="btn btn-sm" id="exportCsvHeaderBtn" title="Download all tickets as CSV">
+          Export CSV
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" aria-label="Main navigation">
+      <button class="nav-tab active" data-tab="queue">
+        Staff Triage Queue
+        <span class="tab-count urgent" id="tabStaffCount">0</span>
+      </button>
+      <button class="nav-tab" data-tab="submit">
+        Student Portal
+      </button>
+      <button class="nav-tab" data-tab="bulk">
+        Bulk Import &amp; Demo
+      </button>
+      <button class="nav-tab" data-tab="analytics">
+        Analytics &amp; Flow
+      </button>
+      <button class="nav-tab" data-tab="rules">
+        Rules &amp; Knowledge Base
+      </button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: STAFF TRIAGE QUEUE -->
+    <section id="tab-queue" class="tab-panel">
+      <!-- Live KPI Strip -->
+      <div class="kpi-grid" id="kpiStrip"></div>
+
+      <!-- Active Incident Cluster Banners -->
+      <div class="incident-stack" id="incidentStack"></div>
+
+      <!-- Filter & Sort Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-row">
+          <div class="chip-group" id="statusFilterChips"></div>
+          <div class="search-controls">
+            <input type="text" class="input search-input" id="searchInput" placeholder="Search roll no, subject, sender..." />
+            <select class="select" id="sortSelect" aria-label="Sort order">
+              <option value="cat_then_urg">Sort: Category Priority → Urgency</option>
+              <option value="urg_then_cat">Sort: Urgency → Category Priority</option>
+              <option value="newest">Sort: Newest First</option>
+            </select>
+          </div>
+        </div>
+        <div class="toolbar-row">
+          <div class="chip-group" id="categoryFilterChips"></div>
+        </div>
+      </div>
+
+      <!-- Split Queue + Detail Workspace -->
+      <div class="inbox-grid">
+        <aside class="ticket-list-panel">
+          <div class="panel-head">
+            <span id="listCountLabel">0 messages</span>
+            <span id="sortSummaryLabel">Sorted: #1–#5 → Critical first</span>
+          </div>
+          <div class="ticket-list" id="ticketList"></div>
+        </aside>
+
+        <article class="detail-panel" id="ticketDetail"></article>
+      </div>
+    </section>
+
+    <!-- TAB 2: STUDENT SUBMIT PORTAL -->
+    <section id="tab-submit" class="tab-panel hidden">
+      <div class="two-col">
+        <div class="card">
+          <h2 class="card-title">Submit a Support Message</h2>
+          <p class="card-sub">
+            Students can report hostel, exam, fee, lost &amp; found, or mess hygiene issues—with <strong>photo upload</strong> support for evidence. Watch how the system automatically classifies, prioritizes, and routes it.
+          </p>
+
+          <form id="studentForm" class="form-grid">
+            <div class="form-field">
+              <label class="form-label" for="stuName">Student Name *</label>
+              <input class="input" id="stuName" required placeholder="e.g., Rohan Verma" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="stuEmail">Student Email *</label>
+              <input class="input" id="stuEmail" type="email" required placeholder="e.g., rohan@iiitk.ac.in" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="stuRoll">Roll Number <span style="font-weight:400;color:var(--text-soft)">(leave blank to test missing-info check)</span></label>
+              <input class="input" id="stuRoll" placeholder="e.g., 22CS1042" />
+            </div>
+            <div class="form-field">
+              <label class="form-label" for="stuSubject">Subject *</label>
+              <input class="input" id="stuSubject" required placeholder="Short summary of your issue" />
+            </div>
+            <div class="form-field full">
+              <label class="form-label" for="stuBody">Message Details *</label>
+              <textarea class="textarea" id="stuBody" rows="5" required placeholder="Describe the issue clearly (include hostel block, room, exam date, or transaction ID if relevant)..."></textarea>
+            </div>
+            <div class="form-field full">
+              <label class="form-label">Attach Photo Evidence <span style="font-weight:400;color:var(--text-soft)">(recommended for Mess Food Safety &amp; Lost/Found)</span></label>
+              <div class="dropzone" id="photoDropzone">
+                <input type="file" id="stuPhotoInput" accept="image/*" multiple class="hidden" />
+                <div style="font-weight:700;font-size:13px;">Click to upload photo(s) or drag &amp; drop here</div>
+                <div style="font-size:12px;color:var(--text-soft);margin-top:2px;">PNG, JPG, WebP — previewed locally right inside the ticket</div>
+              </div>
+              <div class="attachment-grid" id="formPhotoPreview"></div>
+            </div>
+            <div class="form-field full" style="flex-direction:row;gap:10px;align-items:center;margin-top:4px;flex-wrap:wrap;">
+              <button type="submit" class="btn btn-primary" id="submitTicketBtn">Submit &amp; Auto-Triage</button>
+              <button type="button" class="btn" id="clearFormBtn">Clear Form</button>
+            </div>
+          </form>
+
+          <div id="submitResultArea"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Quick Demo Messages</h3>
+          <p class="card-sub">Click any sample below to fill the form instantly during your presentation.</p>
+          <div class="quick-samples" id="sampleButtons"></div>
+
+          <div class="section-card" style="margin-top:16px;">
+            <div class="section-title">How Routing Works</div>
+            <ul style="margin:0;padding-left:18px;font-size:12.5px;color:var(--text-muted);line-height:1.65;">
+              <li><strong>Category Priority First:</strong> Sorted #1 Mess Hygiene → #2 Hall Tickets → #3 Lost &amp; Found → #4 Fee Receipts → #5 Hostel Wi-Fi.</li>
+              <li><strong>Critical / High Urgency:</strong> Escalated straight to the <strong>Staff Triage Queue</strong> with a ready-to-edit draft reply.</li>
+              <li><strong>Normal Routine:</strong> <strong>Auto-replied instantly</strong> using the approved Knowledge Base template.</li>
+              <li><strong>Spam:</strong> Automatically filtered out so staff never see it.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: BULK IMPORT & DEMO -->
+    <section id="tab-bulk" class="tab-panel hidden">
+      <div class="two-col">
+        <div class="card">
+          <h2 class="card-title">Bulk Triage (Paste or CSV Upload)</h2>
+          <p class="card-sub">Simulate an inbox flood by pasting multiple messages (one per line) or uploading a CSV file.</p>
+
+          <div class="form-field" style="margin-bottom:12px;">
+            <label class="form-label" for="bulkPasteArea">Paste messages (format: <code>Subject | Message body</code>, one per line)</label>
+            <textarea class="textarea" id="bulkPasteArea" rows="7" placeholder="Insect in South Mess dal | Found an insect in dal at lunch, urgent check needed!
+Block C Wi-Fi down | No internet on Block C 1st floor for all students
+How to download fee receipt? | Need a duplicate copy of my sem 3 fee receipt
+FREE lottery prize! | Click this link to claim $5000 crypto reward now"></textarea>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+            <button class="btn btn-primary" id="runBulkPasteBtn">Triage Pasted Messages</button>
+            <label class="btn" style="margin:0;">
+              Upload CSV File
+              <input type="file" id="csvUploadInput" accept=".csv,text/csv" class="hidden" />
+            </label>
+            <button class="btn btn-ghost" id="downloadSampleCsvBtn">Download Sample CSV</button>
+          </div>
+
+          <div id="bulkResultArea"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">One-Click Live Demo Rush</h3>
+          <p class="card-sub">
+            Drop <strong>8 realistic IIITDM Kurnool emails</strong> into the queue at once—including a Mess hygiene alert, exam ticket error, Block B Wi-Fi outage cluster, double-deducted fee issue, routine FAQs, and spam.
+          </p>
+          <button class="btn btn-rush" id="simulateRushBtn2" style="width:100%;padding:12px;font-size:14px;">
+            Launch Rush Wave (+8 Messages)
+          </button>
+
+          <div class="section-card" style="margin-top:16px;">
+            <div class="section-title">Demo Tip for Judges</div>
+            <p style="margin:0;font-size:12.5px;color:var(--text-muted);line-height:1.6;">
+              1. Click <strong>Launch Rush Wave</strong>.<br/>
+              2. Switch back to <strong>Staff Triage Queue</strong>.<br/>
+              3. Point out the <strong>Active Incident Banner</strong> grouping Block B Wi-Fi complaints and use <strong>Broadcast Reply to All</strong> to resolve them in one click.<br/>
+              4. Show the <strong>Auto-Replied</strong> and <strong>Spam</strong> tabs to prove staff only touch High &amp; Critical work.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: ANALYTICS & FLOW -->
+    <section id="tab-analytics" class="tab-panel hidden">
+      <div class="card" style="margin-bottom:16px;">
+        <h2 class="card-title">Two-Parameter Triage Workflow</h2>
+        <p class="card-sub">Every incoming message follows this exact decision pipeline automatically.</p>
+        <div class="flow-diagram">
+          <div class="flow-step">
+            <span class="flow-step-num">1</span>
+            <h4>Incoming Message</h4>
+            <p>Email, portal form, photo upload, or bulk CSV batch enters one unified intake.</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step-num">2</span>
+            <h4>Category Priority (#1–#5)</h4>
+            <p>Spam is filtered first. Valid messages are ordered by category priority rank.</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step-num">3</span>
+            <h4>Urgency Inside Message</h4>
+            <p>Checks content for <strong>Critical</strong>, <strong>High</strong>, or <strong>Normal</strong> signals + missing details.</p>
+          </div>
+          <div class="flow-step">
+            <span class="flow-step-num">4</span>
+            <h4>Smart Routing</h4>
+            <p><strong>Critical / High → Staff</strong> with draft &amp; owner. <strong>Normal → Instant Auto-Reply</strong>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="equal-col">
+        <div class="card">
+          <h3 class="card-title">Volume by Category (Priority Order)</h3>
+          <p class="card-sub">Staff-escalated vs. Auto-replied vs. Resolved tickets.</p>
+          <div class="bar-list" id="categoryChart"></div>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-dot" style="background:var(--crit);"></span>Critical (Staff)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--high);"></span>High (Staff)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--norm);"></span>Auto-Replied (Normal)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:#94a3b8;"></span>Resolved</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Automation &amp; Routing Breakdown</h3>
+          <p class="card-sub">Share of incoming volume handled automatically without staff typing.</p>
+          <div id="routingDonut" style="display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:8px 0;"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px;">
+        <h3 class="card-title">Urgency &amp; Escalation Matrix</h3>
+        <p class="card-sub">Current active rules (editable in the Rules &amp; Knowledge Base tab).</p>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;font-size:13px;" id="matrixTable"></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: RULES & KNOWLEDGE BASE -->
+    <section id="tab-rules" class="tab-panel hidden">
+      <div class="two-col">
+        <div class="card">
+          <h2 class="card-title">Category Priority Order &amp; Templates</h2>
+          <p class="card-sub">Reorder priority (#1 highest → #5 lowest) with the arrows. The Staff Triage Queue updates immediately.</p>
+          <div id="rulesEditorList"></div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="card">
+            <h3 class="card-title">System Settings</h3>
+            <div class="form-field" style="margin-bottom:12px;">
+              <label class="form-label" for="settingCollegeName">Institution Name</label>
+              <input class="input" id="settingCollegeName" />
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <div style="font-size:13px;font-weight:700;">Auto-Reply to Normal Messages</div>
+                <div style="font-size:12px;color:var(--text-soft);">Instantly answer routine FAQs so staff don't waste time</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggleAutoReply" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="toggle-row">
+              <div>
+                <div style="font-size:13px;font-weight:700;">Auto-Filter Spam</div>
+                <div style="font-size:12px;color:var(--text-soft);">Catch crypto/lottery/promo spam before it reaches staff</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggleSpamFilter" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-primary btn-sm" id="saveSettingsBtn">Save Settings</button>
+              <button class="btn btn-sm" id="exportCsvBtn">Export CSV</button>
+              <button class="btn btn-danger btn-sm" id="resetDemoBtn">Reset Demo Data</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">Optional Live AI Mode (Gemini API)</h3>
+            <p class="card-sub">
+              Works <strong>100% offline/on GitHub Pages</strong> using the built-in Smart Rule Engine. Optionally paste your own Gemini API key to classify messages with live AI (saved only in your browser—never uploaded to GitHub).
+            </p>
+            <div class="form-field" style="margin-bottom:10px;">
+              <label class="form-label" for="settingGeminiKey">Gemini API Key (browser-only)</label>
+              <input class="input" id="settingGeminiKey" type="password" placeholder="AIza... (optional)" />
+            </div>
+            <button class="btn btn-sm" id="saveAiKeyBtn">Save AI Key</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="modal-backdrop hidden" id="photoModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong id="photoModalTitle">Attachment Preview</strong>
+        <button class="btn btn-sm" id="closePhotoModalBtn">Close</button>
+      </div>
+      <img id="photoModalImg" src="" alt="Ticket attachment preview" />
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="data.js"></script>
+  <script src="triage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
